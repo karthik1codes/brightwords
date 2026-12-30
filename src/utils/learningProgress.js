@@ -17,3 +17,19 @@ export async function recordLearningActivity(event) {
     return null
   }
 }
+
+export async function recordExerciseOutcome(outcome) {
+  try {
+    const response = await fetch(apiUrl('/api/progress/exercises'), {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(outcome),
+    })
+    if (!response.ok) throw new Error('Exercise progress update failed')
+    return await response.json()
+  } catch (error) {
+    console.warn('Could not record exercise outcome:', error)
+    return null
+  }
+}

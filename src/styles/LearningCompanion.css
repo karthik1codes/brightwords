@@ -1,0 +1,130 @@
+.companion-page {
+  min-height: 100vh;
+  background: #f8f5ff;
+  color: #1f2937;
+}
+
+.companion-shell {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+.companion-hero,
+.companion-card {
+  background: #fff;
+  border: 1px solid #e9e4f5;
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.companion-hero h1,
+.companion-card h2 {
+  font-family: 'Fredoka', sans-serif;
+  color: #4c1d95;
+  margin: 0 0 8px;
+}
+
+.companion-lead,
+.companion-muted {
+  color: #4b5563;
+  line-height: 1.55;
+}
+
+.companion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.companion-actions button,
+.companion-choice {
+  min-height: 44px;
+  border-radius: 12px;
+  border: 2px solid #7c3aed;
+  background: #fff;
+  color: #4c1d95;
+  font-weight: 700;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.companion-actions .primary,
+.companion-choice.selected {
+  background: #6d28d9;
+  color: #fff;
+}
+
+.companion-plan-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: grid;
+  gap: 12px;
+}
+
+.companion-plan-list li {
+  border: 1px solid #ede9fe;
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.companion-progress {
+  height: 10px;
+  background: #ede9fe;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.companion-progress span {
+  display: block;
+  height: 100%;
+  background: #7c3aed;
+}
+
+.companion-input {
+  width: 100%;
+  min-height: 48px;
+  border: 2px solid #c4b5fd;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 16px;
+  margin: 12px 0;
+}
+
+.companion-feedback {
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 12px;
+}
+
+.companion-feedback.correct {
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+.companion-feedback.incorrect {
+  background: #fff7ed;
+  color: #9a3412;
+}
+
+.companion-status {
+  margin: 8px 0;
+}
+
+.companion-trace {
+  font-size: 14px;
+  color: #374151;
+}
+
+@media (max-width: 640px) {
+  .companion-shell { padding: 16px 12px 32px; }
+  .companion-hero, .companion-card { padding: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .companion-progress span { transition: none; }
+}

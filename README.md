@@ -1,6 +1,6 @@
 # BrightWords
 
-**Live:** [brightwords.in](https://brightwords.in)
+**Live:** [brightwords-two.vercel.app](https://brightwords-two.vercel.app)
 
 BrightWords is an accessibility-first learning app we built for kids and learners who need more than a one-size-fits-all classroom. Sign language support, voice navigation, PDF read-aloud, and a bunch of small games — phonics, spelling, stories, memory, writing — with AI help where it actually makes sense.
 
@@ -97,8 +97,41 @@ brightwords/
 - `POST /api/sign-language/*` — explain, chat, normalize, gloss
 - `POST /api/fun-activities/*` — phonics, spelling, stories, memory, writing
 - `POST /api/pdf/extract-and-normalize` — PDF text extraction + read-aloud prep
+- `/api/companion/*` — Learning Companion profile, plans, sessions, traces, and parent limits
+- `POST /api/progress/exercises` — verified exercise-level outcomes
 
 Full route list is in `backend/server.js` (local) and `backend/vercelApp.js` (production).
+
+## Learning Companion
+
+The Learning Companion is a tool-using agent inside BrightWords. It reads the signed-in learner's saved progress, analyses verified exercise results, proposes a short session, waits for the learner to start or change the plan, then generates exercises, evaluates answers on the server, adapts difficulty, and saves the outcome.
+
+Hybrid autonomy:
+
+- The agent may retrieve progress, analyse skills, recommend activities, generate exercises, offer hints, and revise the remaining session.
+- The learner must approve starting, changing, or skipping a session, and can pause or end at any time.
+- Parent/educator limits (allowed activities, duration, difficulty) are stored in Redis and enforced on the backend. Until a parent saves them from Parent Mode, default limits apply and are marked as not parent-confirmed.
+
+The agent uses Groq tool calling with `openai/gpt-oss-20b` by default (`GROQ_MODEL`). If Groq is unavailable, the same backend tools run in a deterministic fallback so practice can continue.
+
+Inspect a session trace at `GET /api/companion/session/:sessionId/trace` after signing in. Traces record tool requests, executed actions, rejected actions, learner approvals, and saved outcomes. They do not store chain-of-thought or secrets.
+
+### Companion data
+
+- `brightwords:progress:{sub}` — existing aggregates plus exercise counts and skill breakdowns
+- `brightwords:exercises:{sub}` — recent exercise outcomes (no raw answers)
+- `brightwords:settings:{sub}` — parent/educator limits
+- `brightwords:session:{sub}:{sessionId}` — session state
+- `brightwords:trace:{sub}:{sessionId}` — execution trace
+
+Learner identity always comes from the Google session cookie, never from a frontend user id.
+
+### Tests
+
+```bash
+cd backend
+npm test
+```
 
 ## License
 

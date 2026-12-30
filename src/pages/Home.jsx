@@ -205,6 +205,18 @@ const Home = () => {
                 >
                   ▶️ Watch Demo
                 </button>
+                <button
+                  className="btn-secondary"
+                  onClick={() => {
+                    playClick()
+                    speak('Opening the Learning Companion.')
+                    navigate('/companion')
+                  }}
+                  onFocus={() => speak('Learning Companion button')}
+                  aria-label="Open Learning Companion"
+                >
+                  Learning Companion
+                </button>
               </div>
             </div>
 

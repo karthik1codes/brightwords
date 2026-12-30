@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { speak } from '../../utils/voice'
 import { playClick, playSuccess } from '../../utils/sound'
 import { memoryHint } from '../../utils/funActivitiesApi'
-import { recordLearningActivity } from '../../utils/learningProgress'
+import { recordLearningActivity, recordExerciseOutcome } from '../../utils/learningProgress'
 
 const EMOJI_PAIRS = ['🐶', '🐱', '🌻', '⭐', '🍎', '🚀', '🎵', '🌈']
 
@@ -43,6 +43,23 @@ export default function MemoryMaster({ onFocus }) {
         playSuccess()
         setMatched((m) => [...m, emojiA])
         speak('Match!')
+        recordExerciseOutcome({
+          activity: 'memory',
+          skill: 'memory',
+          difficulty: 1,
+          correct: true,
+          attempts: 1,
+          hintsUsed: hintUsed ? 1 : 0,
+        })
+      } else {
+        recordExerciseOutcome({
+          activity: 'memory',
+          skill: 'memory',
+          difficulty: 1,
+          correct: false,
+          attempts: 1,
+          hintsUsed: hintUsed ? 1 : 0,
+        })
       }
       setTimeout(() => {
         setFlipped([])

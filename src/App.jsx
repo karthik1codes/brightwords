@@ -15,6 +15,7 @@ import Games from './pages/Games'
 import BrightWords from './pages/BrightWords'
 import Feedback from './pages/Feedback'
 import SignLanguage from './pages/SignLanguage'
+import LearningCompanion from './pages/LearningCompanion'
 
 // Catch-all route component that checks authentication
 function CatchAllRoute() {
@@ -74,6 +75,14 @@ function AppRoutes() {
             <ProgressSummary />
           </ProtectedRoute>
         } 
+      />
+      <Route
+        path="/companion"
+        element={
+          <ProtectedRoute>
+            <LearningCompanion />
+          </ProtectedRoute>
+        }
       />
       <Route 
         path="/mode-select" 

@@ -12,6 +12,7 @@ const { normalizePdfText } = require('./pdfNormalize');
 const { generateSignVideo, isSignVideoConfigured } = require('./signVideoProviders');
 const { googleLogin, getSession, logout, requireSession } = require('./auth');
 const progressStore = require('./progressStore');
+const { registerCompanionRoutes } = require('./companionRoutes');
 
 const app = express();
 const upload = multer({
@@ -25,6 +26,7 @@ app.use(cors({
     'http://localhost:9000', 'http://localhost:3001',
     'http://localhost:8001', 'http://127.0.0.1:8001',
     'https://brightwords.in', 'https://www.brightwords.in',
+    'https://brightwords-two.vercel.app',
     /^https:\/\/.*\.vercel\.app$/,
   ],
   credentials: true,
@@ -66,6 +68,8 @@ app.post('/api/progress/events', async (req, res) => {
     return res.status(status).json({ error: status === 400 ? err.message : 'Unable to save activity.' });
   }
 });
+
+registerCompanionRoutes(app);
 
 app.post('/api/sign-language/explain', async (req, res) => {
   try {

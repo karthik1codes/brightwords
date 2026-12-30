@@ -2,7 +2,7 @@ import React, { useState, useCallback, useEffect } from 'react'
 import { speak } from '../../utils/voice'
 import { playClick, playSuccess } from '../../utils/sound'
 import { spellingWords, spellingHint } from '../../utils/funActivitiesApi'
-import { recordLearningActivity } from '../../utils/learningProgress'
+import { recordLearningActivity, recordExerciseOutcome } from '../../utils/learningProgress'
 
 const FALLBACK_WORDS = ['cat', 'dog', 'sun', 'hat', 'run', 'bug', 'pet', 'red', 'sit', 'top', 'cup', 'map']
 
@@ -79,12 +79,28 @@ export default function SpellingWizard({ onFocus }) {
     const trimmed = input.trim().toLowerCase()
     if (trimmed === word.toLowerCase()) {
       recordLearningActivity({ activity: 'Spelling Wizard', action: 'completed', completed: true })
+      recordExerciseOutcome({
+        activity: 'spelling',
+        skill: 'spelling',
+        difficulty: word.length <= 4 ? 1 : 2,
+        correct: true,
+        attempts: 1,
+        hintsUsed: hintUsed ? 1 : 0,
+      })
       setStreak((s) => s + 1)
       setFeedback('correct')
       playSuccess()
       speak('Correct!')
       setTimeout(nextWord, 1200)
     } else {
+      recordExerciseOutcome({
+        activity: 'spelling',
+        skill: 'spelling',
+        difficulty: word.length <= 4 ? 1 : 2,
+        correct: false,
+        attempts: 1,
+        hintsUsed: hintUsed ? 1 : 0,
+      })
       setFeedback('incorrect')
       setStreak(0)
       speak('Try again. The word was ' + word + '.')

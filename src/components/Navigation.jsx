@@ -55,6 +55,19 @@ const Navigation = ({ onStartLearning, onOpenSettings, onOpenParents }) => {
 
         <div className="nav-menu" role="menubar" aria-label="Primary menu">
           <Link
+            to="/companion"
+            className="nav-item"
+            role="menuitem"
+            title="Learning Companion"
+            onClick={() => {
+              playClick()
+              speak('Clicking Companion. Navigating to the Learning Companion.')
+            }}
+            onFocus={() => speak('Learning Companion navigation link')}
+          >
+            Companion
+          </Link>
+          <Link
             to="/funactivities"
             className="nav-item"
             role="menuitem"

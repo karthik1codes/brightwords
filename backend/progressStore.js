@@ -1,18 +1,32 @@
 const { Redis } = require('@upstash/redis');
+const { createBlobClient, hasBlobCredentials } = require('./blobStore');
 
 const memoryStore = new Map();
 const memoryLocks = new Map();
 let redis;
+let blobClient;
+
+function redisCredentials() {
+  return {
+    url: process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || '',
+    token: process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || '',
+  };
+}
 
 function getRedis() {
-  if (!process.env.UPSTASH_REDIS_REST_URL || !process.env.UPSTASH_REDIS_REST_TOKEN) {
-    if (process.env.VERCEL || process.env.NODE_ENV === 'production') {
-      throw new Error('UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN must be configured in production.');
-    }
-    return null;
+  const { url, token } = redisCredentials();
+  if (url && token) {
+    if (!redis) redis = new Redis({ url, token });
+    return redis;
   }
-  if (!redis) redis = Redis.fromEnv();
-  return redis;
+  if (hasBlobCredentials()) {
+    if (!blobClient) blobClient = createBlobClient();
+    return blobClient;
+  }
+  if (process.env.VERCEL || process.env.NODE_ENV === 'production') {
+    throw new Error('Learner storage is not configured. Set Upstash Redis or Vercel Blob credentials.');
+  }
+  return null;
 }
 
 function emptyProgress() {

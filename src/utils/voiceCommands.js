@@ -9,10 +9,9 @@ const COMMANDS = [
   { patterns: [/go to learn|open learn|learn (page)?/i], response: 'Opening Learn.', path: '/funactivities' },
   { patterns: [/sign language|sign language (page)?|open sign/i], response: 'Opening Sign Language.', path: '/signlanguage' },
   { patterns: [/progress|my progress|see progress/i], response: 'Opening home.', path: '/home' },
-  { patterns: [/feedback|give feedback|feedback page/i], response: 'Opening Feedback.', path: '/feedback' },
   { patterns: [/communities?|community|parents?/i], response: 'You can find Communities in the menu on the home page.', path: null },
   // Help & info
-  { patterns: [/what (can you do|do you do)|help|how (do I )?use/i], response: 'You can say: go to learn, open sign language, go home, what is my streak, or open feedback. Try saying one of those.' },
+  { patterns: [/what (can you do|do you do)|help|how (do I )?use/i], response: 'You can say: go to learn, open sign language, go home, or what is my streak. Try saying one of those.' },
   { patterns: [/streak|my streak|day streak/i], response: 'Your streak shows on the home page near your name. Sign in and visit Home to see it.' },
   { patterns: [/start (learning)?|begin|how do I start/i], response: 'Say "go to learn" to open activities, or tap Learn in the menu.' },
   { patterns: [/hello|hi |hey |good morning|good afternoon/i], response: 'Hello! Say "help" to hear what I can do, or try "go to learn" or "open sign language".' },
@@ -41,6 +40,6 @@ export function getVoiceCommandResponse(transcript) {
 
   // No command matched – respond to whatever they said
   return {
-    response: `You said: "${t}". I can help with things like going to Learn, Sign Language, Home, or Feedback. Say "help" to hear all options.`,
+    response: `You said: "${t}". I can help with things like going to Learn, Sign Language, or Home. Say "help" to hear all options.`,
   }
 }

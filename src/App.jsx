@@ -13,7 +13,6 @@ import ProgressSummary from './pages/ProgressSummary'
 import FunActivities from './pages/FunActivities'
 import Games from './pages/Games'
 import BrightWords from './pages/BrightWords'
-import Feedback from './pages/Feedback'
 import SignLanguage from './pages/SignLanguage'
 import LearningCompanion from './pages/LearningCompanion'
 
@@ -141,9 +140,6 @@ function AppRoutes() {
         } 
       />
       
-      {/* Public routes - accessible without authentication */}
-      <Route path="/feedback" element={<Feedback />} />
-      
       {/* Catch-all route - check auth and redirect appropriately */}
       <Route path="*" element={<CatchAllRoute />} />
     </Routes>
@@ -155,7 +151,7 @@ function App() {
     <AuthProvider>
       <AccessibilityProvider>
         <AppRoutes />
-        {/* BrightWords AI assistant (Jotform) – floating chat on all pages: login, home, sign language, feedback, etc. */}
+        {/* BrightWords AI assistant (Jotform) – floating chat on all pages */}
         <ChatWidget />
       </AccessibilityProvider>
     </AuthProvider>

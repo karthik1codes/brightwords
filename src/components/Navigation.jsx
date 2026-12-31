@@ -107,18 +107,6 @@ const Navigation = ({ onStartLearning, onOpenSettings, onOpenParents }) => {
           >
             Communities
           </a>
-          <Link 
-            to="/feedback" 
-            className="nav-item" 
-            role="menuitem"
-            onClick={() => {
-              playClick()
-              speak('Clicking Feedback. Navigating to Feedback page.')
-            }}
-            onFocus={() => speak('Feedback navigation link')}
-          >
-            Feedback
-          </Link>
         </div>
 
         <div className="user-section" aria-label="User quick actions">

@@ -13,7 +13,15 @@
       "destination": "/assets/$1"
     },
     {
-      "source": "/((?!api/).*)",
+      "source": "/signtranslator",
+      "destination": "/signtranslator/index.html"
+    },
+    {
+      "source": "/signtranslator/(.*)",
+      "destination": "/signtranslator/$1"
+    },
+    {
+      "source": "/((?!api/|signtranslator).*)",
       "destination": "/index.html"
     }
   ],

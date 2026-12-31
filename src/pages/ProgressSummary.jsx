@@ -147,7 +147,6 @@ const ProgressSummary = () => {
       )}
       <div style={{ display: 'flex', justifyContent: 'center', gap: 16, flexWrap: 'wrap' }}>
         <button className="btn-primary" onClick={() => navigate('/home', { replace: true })}>Continue to Home</button>
-        <button className="btn-secondary" onClick={() => navigate('/feedback', { state: { from: 'parent-mode' } })}>Share feedback</button>
       </div>
     </section>
   </main></div></div>
